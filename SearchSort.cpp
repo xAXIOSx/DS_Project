@@ -1,23 +1,58 @@
 #include "SearchSort.h"
 
+#include <cctype>
 #include <iostream>
+#include <string>
 
 #include "Utils.h"
 
 using namespace std;
 
+static void printPatient(const Patient& p) {
+    cout << "ID: " << p.id << " | Name: " << p.name << " | Age: " << p.age
+         << " | Appointment time: " << p.appointmentTime << "\n";
+}
+
+static string toLower(string s) {
+    for (char& c : s) {
+        c = static_cast<char>(tolower(static_cast<unsigned char>(c)));
+    }
+    return s;
+}
+
 void searchById(PatientList& list) {
-    cout << "Not implemented yet.\n";
+    int id = readInt("Enter patient ID: ", 0, 999999999);
+    Patient* found = list.findById(id);
+    if (found == nullptr) {
+        cout << "Patient with ID " << id << " not found.\n";
+        return;
+    }
+    cout << "Patient found:\n";
+    printPatient(*found);
 }
 
 void searchByName(PatientList& list) {
-    cout << "Not implemented yet.\n";
-}
+    string query = readLine("Enter patient name (or part of it): ");
+    if (query.empty()) {
+        cout << "Name cannot be empty.\n";
+        return;
+    }
+    string needle = toLower(query);
 
-void sortByTime(PatientList& list) {
-    cout << "Not implemented yet.\n";
-}
+    Patient arr[MAX_PATIENTS];
+    int n = list.toArray(arr);
 
-void sortById(PatientList& list) {
-    cout << "Not implemented yet.\n";
+    int matches = 0;
+    for (int i = 0; i < n; i++) {
+        if (toLower(arr[i].name).find(needle) != string::npos) {
+            if (matches == 0) {
+                cout << "Matching patients:\n";
+            }
+            printPatient(arr[i]);
+            matches++;
+        }
+    }
+    if (matches == 0) {
+        cout << "No patients found with name \"" << query << "\".\n";
+    }
 }
