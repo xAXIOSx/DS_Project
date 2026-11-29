@@ -1,5 +1,8 @@
 #pragma once
 
+#ifndef APPOINTMENTQUEUE_H
+#define APPOINTMENTQUEUE_H
+
 #include "HistoryStack.h"
 #include "PatientList.h"
 
@@ -22,3 +25,5 @@ private:
 
 void registerAppointment(PatientList& list, AppointmentQueue& queue);
 void callNextPatient(PatientList& list, AppointmentQueue& queue, HistoryStack& history);
+
+#endif
