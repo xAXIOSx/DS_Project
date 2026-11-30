@@ -56,3 +56,58 @@ void searchByName(PatientList& list) {
         cout << "No patients found with name \"" << query << "\".\n";
     }
 }
+void sortByTime(PatientList& list) {
+    Patient arr[MAX_PATIENTS];
+    int n = list.toArray(arr);
+
+    if (n == 0) {
+        cout << "No patients available.\n";
+        return;
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+
+            if (arr[j].appointmentTime >
+                arr[j + 1].appointmentTime) {
+
+                Patient temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "\nPatients sorted by appointment time:\n";
+
+    for (int i = 0; i < n; i++) {
+        printPatient(arr[i]);
+    }
+}
+void sortById(PatientList& list) {
+    Patient arr[MAX_PATIENTS];
+    int n = list.toArray(arr);
+
+    if (n == 0) {
+        cout << "No patients available.\n";
+        return;
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+
+            if (arr[j].id > arr[j + 1].id) {
+
+                Patient temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "\nPatients sorted by patient ID:\n";
+
+    for (int i = 0; i < n; i++) {
+        printPatient(arr[i]);
+    }
+}
