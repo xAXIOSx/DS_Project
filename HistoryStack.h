@@ -1,3 +1,6 @@
+// HistoryStack.h
+// Task 4: history of finished consultations, stack on a linked list.
+
 #pragma once
 
 #include <string>

@@ -1,3 +1,6 @@
+// Utils.h
+// Functions for keyboard input and time formatting.
+
 #pragma once
 
 #include <string>

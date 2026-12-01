@@ -1,3 +1,13 @@
+// HistoryStack.cpp
+// Task 4: history of finished consultations (stack on a linked list).
+// The newest consultation is on top (LIFO).
+//
+//   push           - puts consultation on top              O(1)
+//   pop            - removes consultation from top         O(1)
+//   isEmpty        - true if there are no consultations    O(1)
+//   display        - prints from newest to oldest          O(n)
+//   ~HistoryStack  - frees memory of all nodes             O(n)
+
 #include "HistoryStack.h"
 
 #include <iostream>

@@ -1,3 +1,6 @@
+// AppointmentQueue.h
+// Tasks 2 and 3: queue of patient IDs on a circular array.
+
 #pragma once
 
 #include "HistoryStack.h"

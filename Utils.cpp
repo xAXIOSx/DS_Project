@@ -1,3 +1,11 @@
+// Utils.cpp
+// Functions for keyboard input and time formatting.
+//
+//   readLine         - reads one line of text
+//   readNonEmptyLine - reads one line, asks again if it is empty
+//   readInt          - reads a number from minVal to maxVal, asks again if the input is wrong
+//   formatTime       - turns 930 into "09:30" and -1 into "none"
+
 #include "Utils.h"
 
 #include <cstdlib>

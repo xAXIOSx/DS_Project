@@ -1,3 +1,22 @@
+// Hospital Appointment and Patient Record Management System
+// Data Structures Mini Project, Section 3, INHA University in Tashkent
+//
+// Team name: Rainy Code
+// Section:   3
+// Members:
+//   1. Suprun Dmitriy      U2510114
+//   2. Axmadjonov Farrux   U2510119
+//   3. Boymuratova Kamola  U2510134
+//   4. Kim Denis           U2510118
+//
+// Data structures used:
+//   singly linked list       - patient records       (PatientList)
+//   queue on circular array  - appointment queue     (AppointmentQueue)
+//   stack on linked list     - consultation history  (HistoryStack)
+//   arrays                   - search and sort       (SearchSort)
+//
+// main.cpp shows the menu and calls functions from the other files.
+
 #include <iostream>
 
 #include "AppointmentQueue.h"

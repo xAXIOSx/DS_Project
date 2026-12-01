@@ -1,3 +1,6 @@
+// PatientList.h
+// Task 1: patient records stored in a singly linked list.
+
 #pragma once
 
 #include "Patient.h"

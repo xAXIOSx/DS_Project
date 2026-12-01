@@ -1,3 +1,15 @@
+// AppointmentQueue.cpp
+// Tasks 2 and 3: register patients for appointment and call the next one (FIFO).
+// Queue of patient IDs on a circular array: next index = (index + 1) % MAX_QUEUE.
+//
+//   enqueue          - adds ID to the rear, false if queue is full       O(1)
+//   dequeue          - removes ID from the front, false if queue is empty O(1)
+//   isEmpty, isFull  - check how many patients are in the queue          O(1)
+//   contains         - checks if patient is already in the queue          O(n)
+//
+//   registerAppointment - menu option 5: asks ID and time, puts patient in the queue
+//   callNextPatient     - menu option 6: takes next patient, saves consultation to history
+
 #include "AppointmentQueue.h"
 
 #include <iostream>

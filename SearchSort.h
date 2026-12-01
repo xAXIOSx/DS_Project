@@ -1,3 +1,6 @@
+// SearchSort.h
+// Tasks 5 and 6: search patients and sort records.
+
 #pragma once
 
 #include "PatientList.h"

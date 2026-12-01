@@ -1,3 +1,15 @@
+// PatientList.cpp
+// Task 1: add, update and delete patient records (singly linked list).
+//
+//   add           - adds patient to the end of the list, no duplicate IDs   O(n)
+//   remove        - deletes patient by ID                                    O(n)
+//   findById      - finds patient by ID (linear search)                      O(n)
+//   display       - prints all patients                                      O(n)
+//   toArray       - copies patients into an array for search and sort        O(n)
+//   ~PatientList  - frees memory of all nodes                                O(n)
+//
+//   addPatient, updatePatient, deletePatient - menu options 1, 2, 3
+
 #include "PatientList.h"
 
 #include <iostream>

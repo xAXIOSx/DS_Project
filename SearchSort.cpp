@@ -1,3 +1,12 @@
+// SearchSort.cpp
+// Tasks 5 and 6: search patients and sort records.
+// For search by name and sorting, patients are copied into an array with list.toArray().
+//
+//   searchById    - finds patient by ID (linear search in the list)              O(n)
+//   searchByName  - linear search, name contains the text, case is ignored       O(n * m)
+//   sortByTime    - bubble sort by appointment time, patients without time last  O(n^2)
+//   sortById      - bubble sort by patient ID                                    O(n^2)
+
 #include "SearchSort.h"
 
 #include <cctype>
