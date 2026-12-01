@@ -10,7 +10,14 @@ using namespace std;
 
 static void printPatient(const Patient& p) {
     cout << "ID: " << p.id << " | Name: " << p.name << " | Age: " << p.age
-         << " | Appointment time: " << p.appointmentTime << "\n";
+         << " | Appointment time: " << formatTime(p.appointmentTime) << "\n";
+}
+
+static int timeKey(int appointmentTime) {
+    if (appointmentTime < 0) {
+        return 10000;
+    }
+    return appointmentTime;
 }
 
 static string toLower(string s) {
@@ -21,7 +28,7 @@ static string toLower(string s) {
 }
 
 void searchById(PatientList& list) {
-    int id = readInt("Enter patient ID: ", 0, 999999999);
+    int id = readInt("Enter patient ID: ", 1, 999999);
     Patient* found = list.findById(id);
     if (found == nullptr) {
         cout << "Patient with ID " << id << " not found.\n";
@@ -68,8 +75,8 @@ void sortByTime(PatientList& list) {
     for (int i = 0; i < n - 1; i++) {
         for (int j = 0; j < n - i - 1; j++) {
 
-            if (arr[j].appointmentTime >
-                arr[j + 1].appointmentTime) {
+            if (timeKey(arr[j].appointmentTime) >
+                timeKey(arr[j + 1].appointmentTime)) {
 
                 Patient temp = arr[j];
                 arr[j] = arr[j + 1];

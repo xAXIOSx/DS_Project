@@ -16,6 +16,7 @@ struct ConsultationNode {
 class HistoryStack {
 public:
     HistoryStack();
+    ~HistoryStack();
     void push(const Consultation& c);
     bool pop(Consultation& c);
     bool isEmpty();

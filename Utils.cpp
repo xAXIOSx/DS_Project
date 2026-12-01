@@ -14,6 +14,16 @@ string readLine(const string& prompt) {
     return line;
 }
 
+string readNonEmptyLine(const string& prompt) {
+    while (true) {
+        string line = readLine(prompt);
+        if (line.find_first_not_of(' ') != string::npos) {
+            return line;
+        }
+        cout << "Input cannot be empty.\n";
+    }
+}
+
 int readInt(const string& prompt, int minVal, int maxVal) {
     while (true) {
         string line = readLine(prompt);
@@ -31,4 +41,19 @@ int readInt(const string& prompt, int minVal, int maxVal) {
         }
         cout << "Please enter a number from " << minVal << " to " << maxVal << ".\n";
     }
+}
+
+string formatTime(int hhmm) {
+    if (hhmm < 0) {
+        return "none";
+    }
+    string hours = to_string(hhmm / 100);
+    string minutes = to_string(hhmm % 100);
+    if (hours.size() == 1) {
+        hours = "0" + hours;
+    }
+    if (minutes.size() == 1) {
+        minutes = "0" + minutes;
+    }
+    return hours + ":" + minutes;
 }

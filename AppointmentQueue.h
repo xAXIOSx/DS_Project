@@ -1,8 +1,5 @@
 #pragma once
 
-#ifndef APPOINTMENTQUEUE_H
-#define APPOINTMENTQUEUE_H
-
 #include "HistoryStack.h"
 #include "PatientList.h"
 
@@ -15,6 +12,7 @@ public:
     bool dequeue(int& patientId);
     bool isEmpty();
     bool isFull();
+    bool contains(int patientId);
 
 private:
     int items[MAX_QUEUE];
@@ -25,5 +23,3 @@ private:
 
 void registerAppointment(PatientList& list, AppointmentQueue& queue);
 void callNextPatient(PatientList& list, AppointmentQueue& queue, HistoryStack& history);
-
-#endif

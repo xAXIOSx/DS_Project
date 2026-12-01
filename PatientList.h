@@ -12,6 +12,7 @@ struct PatientNode {
 class PatientList {
 public:
     PatientList();
+    ~PatientList();
     bool add(const Patient& p);
     bool remove(int id);
     Patient* findById(int id);
